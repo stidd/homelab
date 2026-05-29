@@ -33,13 +33,7 @@ The platform bootstrap currently installs:
 - `whoami.steventidd.com` test route
 - Rancher behind Istio
 - Longhorn behind Istio
-
-The next platform milestone is observability:
-
-- Prometheus
-- Grafana
-- Loki
-- Grafana Alloy for pod logs and Kubernetes events
+- Observability with Prometheus, Grafana, Loki, and Grafana Alloy
 
 Platform manifests live under:
 

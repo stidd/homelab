@@ -10,7 +10,7 @@ which policy blocked a request.
 
 ## First Milestone
 
-The first milestone is intentionally small and practical:
+The first milestone is complete and intentionally small:
 
 - `kube-prometheus-stack` for Prometheus, Alertmanager, Grafana, node metrics,
   Kubernetes object metrics, and Prometheus Operator CRDs.
@@ -44,6 +44,16 @@ GRAFANA_ADMIN_PASSWORD='change-me' \
 For the first install, it is acceptable to omit the pins, validate the resulting
 stack, then record the working chart versions from `helm list -n observability`.
 
+Current validated versions:
+
+| Release | Chart | App |
+| --- | --- | --- |
+| `kube-prometheus-stack` | `kube-prometheus-stack-86.0.1` | `v0.91.0` |
+| `loki` | `loki-17.1.3` | `3.7.2` |
+| `k8s-monitoring` | `k8s-monitoring-4.1.3` | `4.1.3` |
+| `k8s-monitoring-alloy-logs` | `alloy-1.8.1` | `v1.16.1` |
+| `k8s-monitoring-alloy-singleton` | `alloy-1.8.1` | `v1.16.1` |
+
 The script installs into the `observability` namespace and uses Longhorn-backed
 PVCs:
 
@@ -63,8 +73,8 @@ service before the cluster actually needs one.
 
 ## Fleet
 
-Fleet should manage the route layer after the bootstrap install is healthy.
-Add this path to `bootstrap/fleet/gitrepo.yaml` after validation:
+Fleet manages the route layer after the bootstrap install is healthy. The active
+Fleet path is:
 
 ```text
 clusters/hp-k3s/platform/observability
@@ -81,6 +91,9 @@ This path owns:
 kubectl get pods -n observability
 kubectl get pvc -n observability
 kubectl get httproute -n observability
+kubectl get alertmanager -n observability
+kubectl get prometheusrule -n observability
+helm list -n observability
 
 curl -I http://grafana.steventidd.com
 curl -k https://grafana.steventidd.com
@@ -88,10 +101,28 @@ curl -k https://grafana.steventidd.com
 
 Inside Grafana, confirm:
 
-- The default Prometheus datasource works.
-- The Loki datasource is present.
+- The Prometheus datasource successfully queries the Prometheus API.
+- The Loki datasource connects and can query labels/logs.
+- The Alertmanager datasource connects successfully.
 - Cluster dashboards show node and workload metrics.
 - Explore can query pod logs from Loki.
+
+Known good smoke-test queries:
+
+```promql
+up
+```
+
+```logql
+{namespace="observability"}
+```
+
+Current validation results:
+
+- Alertmanager `kube-prometheus-stack-alertmanager` is ready and reconciled.
+- PrometheusRule resources are present for Kubernetes, node, kubelet,
+  Alertmanager, Prometheus, and operator alerting/recording rules.
+- Grafana datasource checks passed for Prometheus, Loki, and Alertmanager.
 
 ## Notes
 

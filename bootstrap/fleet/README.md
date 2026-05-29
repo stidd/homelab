@@ -12,7 +12,7 @@ Fleet manages Kubernetes resources that are safe to reconcile repeatedly:
 - test app routes and manifests
 - Rancher Gateway API routes
 - Longhorn Gateway API routes
-- future observability routes
+- Grafana Gateway API routes
 - future application manifests
 
 Bootstrap still manages foundational installs:
@@ -54,10 +54,10 @@ Current paths:
 - `clusters/hp-k3s/platform/test-apps`
 - `clusters/hp-k3s/platform/rancher`
 - `clusters/hp-k3s/platform/longhorn`
+- `clusters/hp-k3s/platform/observability`
 
 Add future paths when they contain real manifests:
 
-- `clusters/hp-k3s/platform/observability`
 - `clusters/hp-k3s/platform/security-policies`
 - `clusters/hp-k3s/apps`
 
