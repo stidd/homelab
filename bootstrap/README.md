@@ -91,8 +91,16 @@ cd bootstrap
 ./longhorn/install.sh
 ```
 
+Observability only:
+
+```bash
+cd bootstrap
+GRAFANA_ADMIN_PASSWORD='change-me' ./observability/install.sh
+```
+
 After completion:
 
 - Access Rancher at https://rancher.steventidd.com
+- Access Grafana at https://grafana.steventidd.com
 - Login with bootstrap password
 - Fleet will begin reconciling the repo

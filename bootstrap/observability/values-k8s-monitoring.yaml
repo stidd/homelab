@@ -1,0 +1,38 @@
+cluster:
+  name: hp-k3s
+
+destinations:
+  loki:
+    type: loki
+    url: http://loki-gateway.observability.svc.cluster.local/loki/api/v1/push
+
+clusterEvents:
+  enabled: true
+  destinations:
+    - loki
+  collector: alloy-singleton
+
+nodeLogs:
+  enabled: false
+
+podLogsViaKubernetesApi:
+  enabled: true
+  destinations:
+    - loki
+  collector: alloy-logs
+
+selfReporting:
+  enabled: false
+
+collectors:
+  alloy-logs:
+    enabled: true
+    presets:
+      - deployment
+      - small
+
+  alloy-singleton:
+    enabled: true
+    presets:
+      - singleton
+      - small

@@ -13,3 +13,5 @@ spec:
     - clusters/hp-k3s/platform/test-apps
     - clusters/hp-k3s/platform/rancher
     - clusters/hp-k3s/platform/longhorn
+    - clusters/hp-k3s/platform/observability
+

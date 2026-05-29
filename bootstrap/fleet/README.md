@@ -11,7 +11,8 @@ Fleet manages Kubernetes resources that are safe to reconcile repeatedly:
 - Istio Gateway configuration
 - test app routes and manifests
 - Rancher Gateway API routes
-- future Longhorn route resources
+- Longhorn Gateway API routes
+- future observability routes
 - future application manifests
 
 Bootstrap still manages foundational installs:
@@ -20,6 +21,8 @@ Bootstrap still manages foundational installs:
 - Gateway API CRDs
 - Istio Helm charts
 - Rancher Helm chart
+- Longhorn Helm chart
+- observability Helm charts
 - initial Fleet GitRepo registration
 
 ## Register
@@ -50,10 +53,10 @@ Current paths:
 - `clusters/hp-k3s/platform/istio`
 - `clusters/hp-k3s/platform/test-apps`
 - `clusters/hp-k3s/platform/rancher`
+- `clusters/hp-k3s/platform/longhorn`
 
 Add future paths when they contain real manifests:
 
-- `clusters/hp-k3s/platform/longhorn`
 - `clusters/hp-k3s/platform/observability`
 - `clusters/hp-k3s/platform/security-policies`
 - `clusters/hp-k3s/apps`

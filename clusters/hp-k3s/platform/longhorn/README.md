@@ -22,8 +22,8 @@ Expected resources:
 TLS terminates at the shared Istio Gateway using the wildcard
 `*.steventidd.com` certificate in `istio-ingress`.
 
-The Longhorn path is included in the `homelab` Fleet GitRepo once route
-manifests are committed and pushed.
+The Longhorn path is included in the `homelab` Fleet GitRepo. Fleet manages the
+route resources after the bootstrap Helm install is healthy.
 
 ## Prerequisites
 

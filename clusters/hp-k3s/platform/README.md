@@ -104,7 +104,7 @@ homelab names use `192.168.4.61`.
 - `test-apps`: Disposable validation apps used before exposing real services.
 - `rancher`: Rancher installation and Gateway API routing.
 - `longhorn`: Longhorn installation and Gateway API routing for the UI.
-- `observability`: Metrics, dashboards, tracing, and mesh visibility.
+- `observability`: Prometheus, Grafana, Loki, Alloy, and future mesh visibility.
 - `security-policies`: Istio authorization, peer auth, and namespace enrollment.
 
 ## Fleet Bundles

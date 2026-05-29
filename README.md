@@ -31,6 +31,15 @@ The platform bootstrap currently installs:
 - Istio Gateway API ingress on `192.168.4.60`
 - CoreDNS LAN DNS on `192.168.4.61`
 - `whoami.steventidd.com` test route
+- Rancher behind Istio
+- Longhorn behind Istio
+
+The next platform milestone is observability:
+
+- Prometheus
+- Grafana
+- Loki
+- Grafana Alloy for pod logs and Kubernetes events
 
 Platform manifests live under:
 
@@ -46,4 +55,4 @@ bootstrap/fleet
 
 Fleet manages platform configuration, routes, DNS, certificates, and future app
 manifests. Bootstrap remains responsible for foundational installs such as k3s,
-kube-vip, cert-manager, Istio, and Rancher.
+kube-vip, cert-manager, Istio, Rancher, Longhorn, and the observability stack.
