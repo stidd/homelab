@@ -105,6 +105,17 @@
       tags:
         - firewall
 
+    - name: Open node-exporter firewall port for Prometheus scrapes
+      ansible.posix.firewalld:
+        port: 9100/tcp
+        permanent: true
+        immediate: true
+        state: enabled
+      tags:
+        - firewall
+        - observability-prereqs
+        - node-exporter
+
     - name: Enable firewalld masquerade for pod and service traffic
       ansible.posix.firewalld:
         masquerade: true
