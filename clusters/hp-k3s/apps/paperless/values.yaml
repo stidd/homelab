@@ -30,7 +30,7 @@ paperless:
     data:
       size: 5Gi
     media:
-      size: 25Gi
+      size: 10Gi
     consume:
       size: 5Gi
     export:
