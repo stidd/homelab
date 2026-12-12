@@ -20,6 +20,10 @@ loki:
     enabled: true
   ruler:
     enable_api: true
+  compactor:
+    working_directory: /var/loki/compactor
+    retention_enabled: true
+    delete_request_store: filesystem
 
 deploymentMode: Monolithic
 
