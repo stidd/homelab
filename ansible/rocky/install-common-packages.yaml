@@ -1,6 +1,6 @@
 ---
 - name: Install common packages on Rocky Linux nodes
-  hosts: rocky
+  hosts: k3s_servers
   become: true
   tasks:
     - name: Ensure EPEL repo is installed
@@ -15,4 +15,9 @@
     - name: Install htop
       dnf:
         name: htop
+        state: present
+
+    - name: Install net-tools
+      dnf:
+        name: net-tools
         state: present

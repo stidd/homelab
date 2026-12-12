@@ -1,6 +1,6 @@
 ---
 - name: Update packages on Rocky Linux hosts
-  hosts: rocky
+  hosts: k3s_servers
   become: true
 
   tasks:

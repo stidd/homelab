@@ -1,0 +1,7 @@
+- name: Show every fact
+  hosts: k3s_servers
+  tasks:
+    - ansible.builtin.debug:
+        var: ansible_facts
+
+

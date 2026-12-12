@@ -1,0 +1,78 @@
+namespace:
+  create: true
+  name: paperless
+
+nameOverride: ""
+fullnameOverride: ""
+
+paperless:
+  image:
+    repository: ghcr.io/paperless-ngx/paperless-ngx
+    tag: "2.20.15"
+    pullPolicy: IfNotPresent
+  replicas: 1
+  host: paperless.steventidd.com
+  url: https://paperless.steventidd.com
+  timeZone: America/New_York
+  ocrLanguage: eng
+  existingSecret: paperless-secrets
+  service:
+    port: 8000
+  resources:
+    requests:
+      cpu: 250m
+      memory: 1Gi
+    limits:
+      cpu: 2000m
+      memory: 2Gi
+  storage:
+    storageClassName: longhorn
+    data:
+      size: 5Gi
+    media:
+      size: 25Gi
+    consume:
+      size: 5Gi
+    export:
+      size: 5Gi
+
+postgres:
+  image:
+    repository: docker.io/library/postgres
+    tag: "17-alpine"
+    pullPolicy: IfNotPresent
+  database: paperless
+  user: paperless
+  storage:
+    storageClassName: longhorn
+    size: 5Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+
+redis:
+  image:
+    repository: docker.io/library/redis
+    tag: "7-alpine"
+    pullPolicy: IfNotPresent
+  persistence:
+    enabled: true
+    storageClassName: longhorn
+    size: 1Gi
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+gateway:
+  name: platform-gateway
+  namespace: istio-ingress
+  httpSectionName: http
+  httpsSectionName: https

@@ -1,0 +1,20 @@
+{{- $root := . -}}
+{{- range $name, $config := .Values.paperless.storage }}
+{{- if and (kindIs "map" $config) $config.size }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "paperless.fullname" $root }}-{{ $name }}
+  namespace: {{ include "paperless.namespace" $root }}
+  labels:
+    {{- include "paperless.labels" $root | nindent 4 }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: {{ $root.Values.paperless.storage.storageClassName | quote }}
+  resources:
+    requests:
+      storage: {{ $config.size | quote }}
+{{- end }}
+{{- end }}

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "paperless.fullname" . }}-config
+  namespace: {{ include "paperless.namespace" . }}
+  labels:
+    {{- include "paperless.labels" . | nindent 4 }}
+data:
+  PAPERLESS_URL: {{ .Values.paperless.url | quote }}
+  PAPERLESS_TIME_ZONE: {{ .Values.paperless.timeZone | quote }}
+  PAPERLESS_OCR_LANGUAGE: {{ .Values.paperless.ocrLanguage | quote }}
+  PAPERLESS_REDIS: "redis://{{ include "paperless.fullname" . }}-redis:6379"
+  PAPERLESS_DBHOST: {{ printf "%s-postgres" (include "paperless.fullname" .) | quote }}
+  PAPERLESS_DBPORT: "5432"
+  PAPERLESS_DBNAME: {{ .Values.postgres.database | quote }}
+  PAPERLESS_DBUSER: {{ .Values.postgres.user | quote }}
+  PAPERLESS_DATA_DIR: "/usr/src/paperless/data"
+  PAPERLESS_MEDIA_ROOT: "/usr/src/paperless/media"
+  PAPERLESS_CONSUMPTION_DIR: "/usr/src/paperless/consume"

@@ -1,0 +1,9 @@
+{{- if .Values.namespace.create }}
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ include "paperless.namespace" . }}
+  labels:
+    app.kubernetes.io/name: {{ include "paperless.name" . }}
+    app.kubernetes.io/part-of: hp-k3s-apps
+{{- end }}
