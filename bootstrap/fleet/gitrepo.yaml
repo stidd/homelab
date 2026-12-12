@@ -14,4 +14,5 @@ spec:
     - clusters/hp-k3s/platform/rancher
     - clusters/hp-k3s/platform/longhorn
     - clusters/hp-k3s/platform/observability
+    - clusters/hp-k3s/apps/paperless
 
