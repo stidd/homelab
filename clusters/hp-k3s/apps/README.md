@@ -8,3 +8,4 @@ Current apps:
 
 - `paperless`: Paperless-ngx local Helm chart with app-owned PostgreSQL and
   Redis.
+- `gitea`: git repository 
