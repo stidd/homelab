@@ -1,5 +1,14 @@
 defaultNamespace: gitea
 
+diff:
+  comparePatches:
+    - apiVersion: networking.k8s.io/v1
+      kind: NetworkPolicy
+      namespace: gitea
+      name: gitea-postgresql
+      jsonPointers:
+        - /spec/ingress/0/ports/0/protocol
+        
 helm:
   releaseName: gitea
   valuesFrom:
