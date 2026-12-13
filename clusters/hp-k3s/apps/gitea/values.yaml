@@ -41,6 +41,6 @@ gitea:
         DOMAIN: gitea.steventidd.com
         ROOT_URL: https://gitea.steventidd.com/
         DISABLE_SSH: true
-
+        HTTP_PORT: 3000
       service:
         DISABLE_REGISTRATION: true
