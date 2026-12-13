@@ -1,0 +1,46 @@
+gitea:
+  fullnameOverride: gitea
+  replicaCount: 1
+
+  # Avoid overlapping Gitea pods during updates to the RWO volume.
+  strategy:
+    type: Recreate
+
+  persistence:
+    enabled: true
+    storageClass: longhorn
+    size: 10Gi
+
+  # Use one PostgreSQL instance, rather than the chart's HA default.
+  postgresql-ha:
+    enabled: false
+
+  postgresql:
+    enabled: true
+    primary:
+      persistence:
+        enabled: true
+        storageClass: longhorn
+        size: 5Gi
+
+  # Use Gitea's built-in cache and queue for this single-instance setup.
+  valkey-cluster:
+    enabled: false
+
+  valkey:
+    enabled: false
+
+  gitea:
+    admin:
+      existingSecret: gitea-admin
+      email: gitea@steventidd.com
+      passwordMode: initialOnlyNoReset
+
+    config:
+      server:
+        DOMAIN: gitea.steventidd.com
+        ROOT_URL: https://gitea.steventidd.com/
+        DISABLE_SSH: true
+
+      service:
+        DISABLE_REGISTRATION: true

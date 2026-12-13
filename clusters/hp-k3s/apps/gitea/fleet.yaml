@@ -1,0 +1,13 @@
+defaultNamespace: gitea
+
+helm:
+  releaseName: gitea
+  valuesFrom:
+    - secretKeyRef:
+        name: gitea-helm-values
+        namespace: gitea
+        key: values.yaml
+
+labels:
+  app.kubernetes.io/part-of: hp-k3s-apps
+  homelab.steventidd.com/app: gitea
