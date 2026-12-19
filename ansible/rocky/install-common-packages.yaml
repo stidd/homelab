@@ -4,20 +4,17 @@
   become: true
   tasks:
     - name: Ensure EPEL repo is installed
-      dnf:
+      ansible.builtin.dnf:
         name: epel-release
         state: present
-
     - name: Refresh DNF cache
-      dnf:
+      ansible.builtin.dnf:
         update_cache: true
-        
     - name: Install htop
-      dnf:
+      ansible.builtin.dnf:
         name: htop
         state: present
-
     - name: Install net-tools
-      dnf:
+      ansible.builtin.dnf:
         name: net-tools
         state: present

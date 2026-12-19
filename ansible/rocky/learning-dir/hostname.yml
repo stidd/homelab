@@ -1,0 +1,8 @@
+---
+- name: Write hostname
+  hosts: k3s_servers
+  tasks:
+    - name: write hostname with jinja2
+      ansible.builtin.template:
+        src: templates/test.j2
+        dest: /tmp/hostname

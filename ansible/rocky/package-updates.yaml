@@ -5,10 +5,10 @@
 
   tasks:
     - name: Refresh DNF cache
-      dnf:
+      ansible.builtin.dnf:
         update_cache: true
 
     - name: Upgrade all packages
-      dnf:
+      ansible.builtin.dnf:
         name: "*"
         state: latest

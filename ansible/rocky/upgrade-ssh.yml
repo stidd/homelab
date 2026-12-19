@@ -1,0 +1,129 @@
+# ---
+# - name: Update OpenSSH package
+#   hosts: k3s_servers
+#   become: true
+#   serial: 1
+
+#   tasks:
+#     - name: Install OpenSSH 9.9
+#       ansible.builtin.dnf:
+#         name:
+#           - "openssh-9.9p1-17.el9_9.rocky.0.1"
+#           - "openssh-clients-9.9p1-17.el9_9.rocky.0.1"
+#           - "openssh-server-9.9p1-17.el9_9.rocky.0.1"
+#         state: "present"
+#         update_cache: true
+#       notify: Restart SSH server
+
+#     - name: Gather installed package facts
+#       ansible.builtin.package_facts:
+#         manager: auto
+
+#     - name: Show installed OpenSSH package versions
+#       ansible.builtin.debug:
+#         msg: "Installed version: {{ ansible_facts.packages['openssh'][0].version }}-{{ ansible_facts.packages['openssh'][0].release }}"
+#       when: "'openssh' in ansible_facts.packages"
+
+#   handlers:
+#     - name: Restart SSH server
+#       ansible.builtin.service:
+#         name: sshd
+#         state: restarted
+
+---
+# Marks the start of a YAML document. It is conventional but optional.
+
+- name: Update OpenSSH package
+  # A descriptive name shown in Ansible's output.
+  # The leading "-" starts an item in the list of plays.
+
+  hosts: k3s_servers
+  # Run this play against hosts in the inventory group named k3s_servers.
+
+  become: true
+  # Run tasks with elevated privileges, usually through sudo.
+  # This is needed to manage packages and restart sshd.
+
+  serial: 1
+  # Process one host at a time. Ansible completes the play for one host,
+  # including its notified handlers, before proceeding to the next.
+
+  tasks:
+    # The tasks to run, in the order listed.
+
+    - name: Install OpenSSH 9.9
+      # Descriptive name shown when this task runs.
+
+      ansible.builtin.dnf:
+        # Use Ansible's built-in DNF module to manage RPM packages.
+        # The fully qualified name makes the module's source explicit.
+
+        name:
+          # The packages and exact versions to request from DNF.
+
+          - "openssh-9.9p1-17.el9_9.rocky.0.1"
+          # The base OpenSSH package.
+
+          - "openssh-clients-9.9p1-17.el9_9.rocky.0.1"
+          # The client programs, including the ssh command.
+
+          - "openssh-server-9.9p1-17.el9_9.rocky.0.1"
+          # The SSH server package, including sshd.
+
+        state: "present"
+        # Ensure each specified package version is installed.
+        # If it is already installed, this task should make no change.
+
+        update_cache: true
+        # Ask DNF to refresh repository metadata if it is out of date
+        # before resolving the requested packages.
+
+      notify: Restart SSH server
+      # If the DNF task reports a change, queue the handler with this name.
+      # If the task reports no change, it does not notify the handler.
+
+    - name: Gather installed package facts
+      # Give the next task access to information about installed packages.
+
+      ansible.builtin.package_facts:
+        # Collect installed package information into ansible_facts.packages.
+
+        manager: auto
+        # Automatically select the package manager on the target host.
+
+    - name: Show installed OpenSSH package versions
+      # Display the version from the package facts.
+
+      ansible.builtin.debug:
+        # Print a message in the playbook output.
+
+        msg: "Installed version: {{ ansible_facts.packages['openssh'][0].version }}-{{ ansible_facts.packages['openssh'][0].release }}"
+        # Build a message using Jinja expressions:
+        #
+        # ansible_facts.packages['openssh'] is the list of installed
+        # packages named openssh.
+        # [0] selects the first entry in that list.
+        # .version gets the version, such as 9.9p1.
+        # .release gets the RPM release, such as 17.el9_9.rocky.0.1.
+        #
+        # The displayed value combines them with a hyphen.
+
+      when: "'openssh' in ansible_facts.packages"
+      # Run this debug task only if package facts include an openssh entry.
+      # Otherwise, skip it so the lookup does not fail.
+
+  handlers:
+    # Handlers are tasks that run only when notified by another task.
+    # By default, they run at the end of the play for the current batch.
+
+    - name: Restart SSH server
+      # This name must match the value used by notify above.
+
+      ansible.builtin.service:
+        # Use Ansible's built-in service module to manage the service.
+
+        name: sshd
+        # The service to manage.
+
+        state: restarted
+        # Restart sshd so it runs using the updated server package.
